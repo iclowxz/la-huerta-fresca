@@ -89,6 +89,21 @@ function prepararNav() {
   if (enlace && sesion) {
     enlace.textContent = 'Hola, ' + sesion.nombre.split(' ')[0];
     enlace.href = API.esAdmin() ? '/admin' : '/mis-pedidos';
+    // Vistas públicas: si hay sesión, agregar botón "Salir" junto al menú
+    // (las páginas del panel admin ya traen el suyo en el HTML).
+    if (!document.body.classList.contains('modo-admin') &&
+        !document.getElementById('btn-salir-cliente')) {
+      const nav = enlace.closest('nav');
+      if (nav) {
+        const btn = document.createElement('button');
+        btn.id = 'btn-salir-cliente';
+        btn.type = 'button';
+        btn.className = 'btn-secundario btn-chico';
+        btn.textContent = 'Salir';
+        btn.addEventListener('click', () => { API.cerrarSesion(); location.href = '/'; });
+        nav.appendChild(btn);
+      }
+    }
   }
   const btnSalir = document.getElementById('btn-salir');
   if (btnSalir) {

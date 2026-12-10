@@ -4,6 +4,8 @@
  * 1 admin, 2 clientes y 2 pedidos de ejemplo.
  * Uso:  npm run seed   (o node src/seed.js)
  */
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const conectarDB = require('./config/db');

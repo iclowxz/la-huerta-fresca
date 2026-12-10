@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito de compras | La Huerta Fresca</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="/">Catálogo</a>
+      <a href="/carrito" aria-current="page">Carrito <output id="badge-carrito">0</output></a>
+      <a href="/mis-pedidos">Mis pedidos</a>
+      <a href="/login" id="enlace-login">Ingresar</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Tu carrito de compras</h1>
+    <section aria-label="Contenido del carrito">
+      <table class="tabla-carrito">
+        <caption class="sr-only">Productos en el carrito</caption>
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Subtotal</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-carrito"></tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Total a pagar</th>
+            <td id="total-carrito">$ 0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p id="carrito-vacio" class="aviso" hidden>Tu carrito está vacío. <a href="/">Ir al catálogo</a></p>
+    </section>
+
+    <!-- Simulacro de finalización de compra -->
+    <section class="checkout" aria-labelledby="titulo-checkout">
+      <h2 id="titulo-checkout">Finalizar compra</h2>
+      <form id="form-checkout">
+        <label for="fecha-entrega">Fecha de entrega deseada
+          <input type="date" id="fecha-entrega" required>
+        </label>
+        <button type="submit" class="btn-principal">Confirmar pedido</button>
+        <p id="mensaje-checkout" role="status"></p>
+      </form>
+      <p class="nota">Necesitas <a href="/login">iniciar sesión</a> para confirmar el pedido.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 La Huerta Fresca — Proyecto académico de Taller II.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/carrito.js"></script>
+</body>
+</html>

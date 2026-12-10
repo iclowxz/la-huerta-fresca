@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo | La Huerta Fresca</title>
+  <meta name="description" content="Tienda virtual de productos perecederos: frutas, verduras, lácteos y más, entregados frescos.">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- ============ HEADER con semántica HTML5 ============ -->
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="/" aria-current="page">Catálogo</a>
+      <a href="/carrito">Carrito <output id="badge-carrito">0</output></a>
+      <a href="/mis-pedidos">Mis pedidos</a>
+      <a href="/login" id="enlace-login">Ingresar</a>
+    </nav>
+  </header>
+
+  <!-- ============ MAIN: contenido único de la página ============ -->
+  <main class="contenido">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <h1 id="titulo-hero">Del campo a tu mesa, fresco cada día</h1>
+      <p>Productos perecederos seleccionados con control de fechas de caducidad
+         y entrega rápida para que nada llegue viejo a tu cocina.</p>
+    </section>
+
+    <!-- Filtros avanzados por categoría y búsqueda -->
+    <section class="filtros" aria-label="Filtros de búsqueda">
+      <input type="search" id="input-busqueda" placeholder="Buscar producto…" aria-label="Buscar producto por nombre">
+      <nav class="categorias" aria-label="Filtrar por categoría">
+        <button class="chip activo" data-categoria="">Todas</button>
+        <button class="chip" data-categoria="frutas">Frutas</button>
+        <button class="chip" data-categoria="verduras">Verduras</button>
+        <button class="chip" data-categoria="lacteos">Lácteos</button>
+        <button class="chip" data-categoria="carnes">Carnes</button>
+        <button class="chip" data-categoria="panaderia">Panadería</button>
+      </nav>
+    </section>
+
+    <!-- Catálogo dinámico (se llena por fetch desde el JS separado) -->
+    <section aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Nuestro catálogo</h2>
+      <div id="grid-productos" class="grid-productos"></div>
+      <p id="sin-resultados" class="aviso" hidden>No encontramos productos con ese criterio.</p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER semántico ============ -->
+  <footer class="pie">
+    <p>© 2026 La Huerta Fresca — Proyecto académico de Taller II.</p>
+    <address>Soporte: soporte@lahuertafresca.example</address>
+  </footer>
+
+  <!-- La lógica del cliente vive en su PROPIO archivo JS (separación estricta) -->
+  <script src="/js/api.js"></script>
+  <script src="/js/catalogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar | La Huerta Fresca</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="/">Catálogo</a>
+      <a href="/carrito">Carrito <output id="badge-carrito">0</output></a>
+      <a href="/mis-pedidos">Mis pedidos</a>
+      <a href="/login" aria-current="page" id="enlace-login">Ingresar</a>
+    </nav>
+  </header>
+
+  <main class="contenido contenido-estrecho">
+    <section class="auth" aria-labelledby="titulo-login">
+      <h1 id="titulo-login">Iniciar sesión</h1>
+      <form id="form-login">
+        <label for="email">Correo electrónico
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </label>
+        <label for="password">Contraseña
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn-principal">Entrar</button>
+        <p id="mensaje-login" role="status"></p>
+      </form>
+      <p>¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+      <details class="credenciales-demo">
+        <summary>Credenciales de prueba (demo)</summary>
+        <p><strong>Cliente:</strong> cliente@demo.com / cliente123</p>
+        <p><strong>Admin:</strong> admin@demo.com / admin123</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 La Huerta Fresca — Proyecto académico de Taller II.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

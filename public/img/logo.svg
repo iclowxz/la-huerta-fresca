@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo La Huerta Fresca">
+  <circle cx="32" cy="32" r="30" fill="#14532d"/>
+  <path d="M32 12c-8 4-12 10-12 16a12 12 0 0 0 24 0c0-6-4-12-12-16z" fill="#a7f3b0"/>
+  <rect x="30" y="40" width="4" height="12" rx="1.5" fill="#e2711d"/>
+</svg>

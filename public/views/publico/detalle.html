@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de producto | La Huerta Fresca</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="/">Catálogo</a>
+      <a href="/carrito">Carrito <output id="badge-carrito">0</output></a>
+      <a href="/mis-pedidos">Mis pedidos</a>
+      <a href="/login" id="enlace-login">Ingresar</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <!-- Detalle individualizado del producto (se llena con JS) -->
+    <article id="detalle-producto" class="detalle"></article>
+    <a class="volver" href="/">← Volver al catálogo</a>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 La Huerta Fresca — Proyecto académico de Taller II.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/detalle.js"></script>
+</body>
+</html>

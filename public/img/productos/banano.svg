@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f9c74f"/><stop offset="1" stop-color="#e2711d"/>
+  </linearGradient></defs>
+  <rect width="300" height="200" fill="url(#g)"/>
+  <circle cx="150" cy="100" r="62" fill="#f94144" opacity="0.92"/>
+  <rect x="96" y="146" width="108" height="30" rx="8" fill="#ffffff" opacity="0.85"/>
+  <text x="150" y="120" font-size="44" text-anchor="middle" fill="#ffffff" font-family="sans-serif">BANANO</text>
+  <text x="150" y="167" font-size="16" text-anchor="middle" fill="#e2711d" font-family="sans-serif" font-weight="bold">frutas</text>
+</svg>

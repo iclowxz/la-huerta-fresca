@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta | La Huerta Fresca</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="/">Catálogo</a>
+      <a href="/carrito">Carrito <output id="badge-carrito">0</output></a>
+      <a href="/mis-pedidos">Mis pedidos</a>
+      <a href="/login" id="enlace-login">Ingresar</a>
+    </nav>
+  </header>
+
+  <main class="contenido contenido-estrecho">
+    <section class="auth" aria-labelledby="titulo-registro">
+      <h1 id="titulo-registro">Crear cuenta</h1>
+      <form id="form-registro">
+        <label for="nombre">Nombre completo
+          <input type="text" id="nombre" name="nombre" required autocomplete="name">
+        </label>
+        <label for="email">Correo electrónico
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </label>
+        <label for="password">Contraseña (mínimo 6 caracteres)
+          <input type="password" id="password" name="password" minlength="6" required autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn-principal">Registrarme</button>
+        <p id="mensaje-registro" role="status"></p>
+      </form>
+      <p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 La Huerta Fresca — Proyecto académico de Taller II.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/registro.js"></script>
+</body>
+</html>

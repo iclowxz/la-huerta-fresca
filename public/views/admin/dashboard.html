@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Panel administrativo</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body class="modo-admin">
+  <header class="cabecera cabecera-admin">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación del administrador">
+      <a href="/admin" aria-current="page">Dashboard</a>
+      <a href="/admin/productos">Inventario</a>
+      <a href="/admin/pedidos">Pedidos</a>
+      <a href="/" id="enlace-salir">Ver tienda</a>
+      <button id="btn-salir" class="btn-secundario">Salir</button>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Panel administrativo</h1>
+    <p class="saludo" id="saludo-admin"></p>
+
+    <!-- Métricas rápidas del negocio -->
+    <section class="metricas" aria-label="Métricas del negocio">
+      <article class="tarjeta-metrica">
+        <h2>Productos activos</h2>
+        <p class="numero" id="m-activos">—</p>
+      </article>
+      <article class="tarjeta-metrica">
+        <h2>Stock crítico</h2>
+        <p class="numero numero-alerta" id="m-alertas">—</p>
+      </article>
+      <article class="tarjeta-metrica">
+        <h2>Pedidos</h2>
+        <p class="numero" id="m-pedidos">—</p>
+      </article>
+      <article class="tarjeta-metrica">
+        <h2>Ventas totales</h2>
+        <p class="numero" id="m-ventas">—</p>
+      </article>
+      <article class="tarjeta-metrica">
+        <h2>Clientes</h2>
+        <p class="numero" id="m-clientes">—</p>
+      </article>
+      <article class="tarjeta-metrica">
+        <h2>Valor inventario</h2>
+        <p class="numero" id="m-inventario">—</p>
+      </article>
+    </section>
+
+    <!-- Productos por categoría (listado ágil) -->
+    <section aria-labelledby="titulo-categorias">
+      <h2 id="titulo-categorias">Inventario por categoría</h2>
+      <table class="tabla-datos">
+        <caption class="sr-only">Cantidad de productos y stock por categoría</caption>
+        <thead><tr><th scope="col">Categoría</th><th scope="col">Productos</th><th scope="col">Stock total</th></tr></thead>
+        <tbody id="tabla-categorias"></tbody>
+      </table>
+    </section>
+
+    <!-- Últimos pedidos -->
+    <section aria-labelledby="titulo-recientes">
+      <h2 id="titulo-recientes">Últimos pedidos</h2>
+      <table class="tabla-datos">
+        <caption class="sr-only">Pedidos más recientes</caption>
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Total</th><th scope="col">Estado</th></tr></thead>
+        <tbody id="tabla-recientes"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="pie"><p>© 2026 La Huerta Fresca — Panel interno del administrador.</p></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin/dashboard.js"></script>
+</body>
+</html>

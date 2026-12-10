@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos | Panel administrativo</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body class="modo-admin">
+  <header class="cabecera cabecera-admin">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación del administrador">
+      <a href="/admin">Dashboard</a>
+      <a href="/admin/productos">Inventario</a>
+      <a href="/admin/pedidos" aria-current="page">Pedidos</a>
+      <a href="/">Ver tienda</a>
+      <button id="btn-salir" class="btn-secundario">Salir</button>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Gestión de pedidos</h1>
+    <table class="tabla-datos">
+      <caption class="sr-only">Pedidos de la tienda</caption>
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Items</th>
+          <th scope="col">Total</th><th scope="col">Estado</th><th scope="col">Cambiar estado</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-pedidos"></tbody>
+    </table>
+  </main>
+
+  <footer class="pie"><p>© 2026 La Huerta Fresca — Panel interno del administrador.</p></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin/pedidos.js"></script>
+</body>
+</html>

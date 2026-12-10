@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario | Panel administrativo</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+</head>
+<body class="modo-admin">
+  <header class="cabecera cabecera-admin">
+    <a class="marca" href="/">
+      <img src="/img/logo.svg" alt="Logotipo de La Huerta Fresca" width="42" height="42">
+      <span>La Huerta<span class="marca-acento">Fresca</span></span>
+    </a>
+    <nav class="nav-principal" aria-label="Navegación del administrador">
+      <a href="/admin">Dashboard</a>
+      <a href="/admin/productos" aria-current="page">Inventario</a>
+      <a href="/admin/pedidos">Pedidos</a>
+      <a href="/">Ver tienda</a>
+      <button id="btn-salir" class="btn-secundario">Salir</button>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Gestión de inventario</h1>
+
+    <!-- Formulario de alta / edición (CRUD) -->
+    <section aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Producto nuevo</h2>
+      <form id="form-producto" class="form-producto">
+        <label for="p-nombre">Nombre <input type="text" id="p-nombre" required></label>
+        <label for="p-categoria">Categoría
+          <select id="p-categoria" required>
+            <option value="frutas">Frutas</option>
+            <option value="verduras">Verduras</option>
+            <option value="lacteos">Lácteos</option>
+            <option value="carnes">Carnes</option>
+            <option value="panaderia">Panadería</option>
+            <option value="otros">Otros</option>
+          </select>
+        </label>
+        <label for="p-precio">Precio ($ x kg/unidad) <input type="number" id="p-precio" step="0.01" min="0" required></label>
+        <label for="p-stock">Stock <input type="number" id="p-stock" min="0" required></label>
+        <label for="p-caducidad">Fecha de caducidad <input type="date" id="p-caducidad" required></label>
+        <label for="p-imagen">Imagen (ruta o URL) <input type="text" id="p-imagen" placeholder="/img/productos/manzana.svg"></label>
+        <label for="p-descripcion" class="ancho-completo">Descripción <textarea id="p-descripcion" rows="3" required></textarea></label>
+        <button type="submit" class="btn-principal">Guardar producto</button>
+        <button type="button" id="btn-cancelar" class="btn-secundario" hidden>Cancelar edición</button>
+      </form>
+      <p id="mensaje-form" role="status"></p>
+    </section>
+
+    <!-- Alertas de stock mínimo -->
+    <section aria-labelledby="titulo-alertas">
+      <h2 id="titulo-alertas">⚠ Alertas de stock mínimo (≤ 10)</h2>
+      <ul id="lista-alertas" class="lista-alertas"></ul>
+    </section>
+
+    <!-- Tabla de inventario con acciones CRUD -->
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Productos registrados</h2>
+      <table class="tabla-datos">
+        <caption class="sr-only">Listado de productos del inventario</caption>
+        <thead>
+          <tr>
+            <th scope="col">Imagen</th><th scope="col">Nombre</th><th scope="col">Categoría</th>
+            <th scope="col">Precio</th><th scope="col">Stock</th><th scope="col">Caducidad</th>
+            <th scope="col">Estado</th><th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="pie"><p>© 2026 La Huerta Fresca — Panel interno del administrador.</p></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin/productos.js"></script>
+</body>
+</html>
